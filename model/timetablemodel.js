@@ -1,17 +1,17 @@
 const mongoose = require("mongoose");
 const timetableSchema = new mongoose.Schema({
-   days: [{
-  type: String,
-  required: true
-}],
-    // Data:{
-    //     type:Date,
-    //     required:true
-    // },
-    time:{
-        type:String,
-        required:true
-    },
+ schedule: [
+    {
+      day: {
+        type: String,
+        required: true
+      },
+      time: {
+        type: String,
+        required: true
+      }
+    }
+  ],
     course:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"course"

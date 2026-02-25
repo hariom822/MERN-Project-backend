@@ -14,7 +14,6 @@ const mappingSchema = new mongoose.Schema({
     ref: "skill",
     required: true
   },
- 
   createdAt: {
     type: Date,
     default: Date.now

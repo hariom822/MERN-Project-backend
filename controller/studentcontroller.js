@@ -1,6 +1,7 @@
 const studentmodel = require("../model/studentmodel")
 const User =require("../model/usermodel");
 const bycrypt = require("bcrypt");
+const visitorsmodel = require("../model/visitorsmodel");
 const nodemailer = require("nodemailer");
 let oldotp= 0;
 function generatePassword(length = 4) {
@@ -162,7 +163,7 @@ exports.onesudent=async(req,res)=>{
 }
 exports.allstudent=async(req,res)=>{
     try {
-        const alldata=await studentmodel.find().populate("course")
+        const alldata=await studentmodel.find().populate("course").populate("visitorId")
         return res.status(200).json(alldata)
     } catch (error) {
         res.status(400).json({error:error.message})
@@ -172,7 +173,7 @@ exports.deletestudent=async(req,res)=>{
     try {
         const {id}=req.params
         console.log(id);
-        const studentdelete=await studentmodel.findOneAndDelete(id)
+        const studentdelete = await studentmodel.findByIdAndDelete(id)
         return res.status(200).json(studentdelete)
     }
         catch (error) {
@@ -182,21 +183,36 @@ exports.deletestudent=async(req,res)=>{
 exports.updatestudent = async (req, res) => {
   try {
     const { id } = req.params;
-    const data = req.body;
-    const updatedstudent = await studentmodel.findByIdAndUpdate(
-      id,
-      data,
+    const { name, email, phone, course, fees } = req.body;
+
+    // 1️⃣ Pehle student find karo
+    const student = await studentmodel.findById(id);
+
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    // 2️⃣ Visitor update karo
+    await visitorsmodel.findByIdAndUpdate(
+      student.visitorId,
+      { name, email, phone },
       { new: true }
     );
-    if (!updatedstudent) {
-      return res.status(404).json({ message: "student not found" });
-    }
-    res.status(200).json(updatedstudent);
+
+    // 3️⃣ Student update karo
+    const updatedStudent = await studentmodel.findByIdAndUpdate(
+      id,
+      { course, fees },
+      { new: true }
+    );
+
+    res.status(200).json(updatedStudent);
+
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
-    catch (error) {
-        res.status(400).json({error:error.message})
-    }
-}
+};
+
 exports.activestudent = async (req, res) => {
   try {
     const { id } = req.params;
@@ -217,6 +233,43 @@ exports.activestudent = async (req, res) => {
 
   } catch (error) {
     res.status(400).json({
+      error: error.message
+    });
+  }
+};
+exports.batchchange = async (req, res) => {
+  console.log("he")
+  try {
+
+    const { studentId } = req.params;
+    const { batchId } = req.body;
+ console.log("hell")
+    if (!batchId) {
+      return res.status(400).json({
+        message: "Batch ID is required"
+      });
+    }
+   console.log("hello")
+    const updatedStudent = await studentmodel.findByIdAndUpdate(
+      studentId,
+      { batch: batchId },
+      { new: true } 
+    );
+ console.log("change")
+    // if (!updatedStudent) {
+    //   return res.status(404).json({
+    //     message: "Student not found"
+    //   });
+    // }
+
+    res.status(200).json({
+      message: "Batch updated successfully",
+      student: updatedStudent
+    });
+
+  } catch (error) {
+    console.error("Batch Change Error:", error);
+    res.status(500).json({
       error: error.message
     });
   }

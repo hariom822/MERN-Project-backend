@@ -9,4 +9,6 @@ router.get("/findall",timetable.alltimetable)
 router.delete("/delete/:id",timetable.deletetimetable)
 router.post("/update/:id",timetable.updatetimetable)
 router.post("/active/:id",timetable.activetimetable)
+router.get("/bybatch/:id", timetable.getTimetableByBatch);
+
 module.exports=router

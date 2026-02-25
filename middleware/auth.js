@@ -18,16 +18,22 @@ module.exports= async(req,res,next)=>{
     const email =decode.email;
     const user =await User.findOne({email});
     if(!user){
-        return res.status(400).json({error:"user not found"});
+        return res.status(401).json({error:"user not found"});
     }
     console.log(user);
     req.user=user;
     next();
 }
 catch(error){
- if (error.name === 'TokenExpiredError') {
-            return res.status(401).json({ message: "Token expired" });
-        }
-        return res.status(500).json({message:"server error ",error})
+
+    if (error.name === "TokenExpiredError") {
+      return res.status(401).json({ message: "Token expired" });
     }
+
+    if (error.name === "JsonWebTokenError") {
+      return res.status(401).json({ message: "Invalid token" });
+    }
+
+    return res.status(500).json({ message: "Server error" });
+  }
 }

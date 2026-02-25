@@ -1,23 +1,49 @@
 const mongoose = require("mongoose");
+const visitorsmodel = require("./visitorsmodel");
 const studentSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true,
+  
   },
   email: {
     type: String,
-    required: true,
+  
   },
   phone: {
     type: String,
-    required: true,
+  
+  },
+  city:{
+    type:String
+  },
+  pincode:{
+    type:String
+  },
+  state:{
+    type:String
+  },
+  gender:{
+    type:String
+    
+  },
+   profileimage:{
+    type:String
   },
   course: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "course",
   },
-  fees:{
-    type:Number,
+  visitorId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "visitor",
+  },
+  batch:{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "batch",
+  },
+  feesh:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:"feesh"
   },
   status:{
     type:String,

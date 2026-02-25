@@ -17,10 +17,11 @@ const visitorsSchema = new mongoose.Schema({
         enum:[true,false],
         default:true,
     },
-    coures:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"course",
-    },
+    // coures:{
+    //     type:mongoose.Schema.Types.ObjectId,
+    //     ref:"course",
+    // },
+    
     status:{
         type:String,
         enum:["new","contacted","interested","not interested"],
@@ -31,7 +32,6 @@ const visitorsSchema = new mongoose.Schema({
         enum:["website","social media","referral","other"],
         default:"website",
     },
-
 })
 const visitorsmodel = mongoose.model("visitor",visitorsSchema);
 module.exports = visitorsmodel;

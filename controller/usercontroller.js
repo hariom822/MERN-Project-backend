@@ -142,7 +142,7 @@ exports.loginuser=async(req,res)=>{
         if (isMatch) {
             const token = jwt.sign({ email}, secretkey,{expiresIn :'1h'});
             console.log(token);
-           return res.status(200).json({ message: "Login successful",token: token,id:user._id});
+           return res.status(200).json({ message: "Login successful",token: token,id:user._id,role:user.role,email:user.email});
         }else{
             return res.status(400).json({ message: "Invalid password" });
         }

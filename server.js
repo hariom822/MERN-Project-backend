@@ -51,8 +51,15 @@ app.use("/timetable",timetableRouter)
 const mapingRouter = require("./router/mapingrouter");
 app.use("/mapping",mapingRouter)
 
+const feeshRouter = require("./router/feeshrouter");
+app.use("/feesh",feeshRouter)
+
+const tutormapping = require("./router/tutormappingrouter")
+app.use("/tutormapping",tutormapping)
+
+const attendancerouter = require("./router/attendance")
+app.use("/attendance",attendancerouter)
+
 app.listen(port,()=>{
     console.log(`Server is running on port ${port}`);
 })
-
-

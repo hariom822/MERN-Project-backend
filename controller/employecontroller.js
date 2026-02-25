@@ -35,7 +35,7 @@ exports.addemployee=async(req,res)=>{
 
       const data1 =req.files;
       const imagee = await uploadimg(data1);
-       const data={name,email,phone,salary,menttype,pannumbert,addherimage:imagee[0].url,profileimage:imagee[1].url,password:password}
+       const data={name,email,phone,salary,menttype,pannumbert,addherimage:imagee[0].url,profileimage:imagee[1].url,password:hashedPassword}
        console.log(">>>data",data)
               const transporter=nodemailer.createTransport({
             service:"gmail",

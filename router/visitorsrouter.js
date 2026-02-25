@@ -7,4 +7,5 @@ router.get("/allvisitor",visitorscontroller.allvisitor)
 router.delete("/deletevisitor/:id",visitorscontroller.deletevisitor)
 router.post("/activevisitor/:id",visitorscontroller.activevisitor)
 router.post("/updatevisitor/:id",visitorscontroller.updatevisitor)
+router.post("/convertstudent/:id",visitorscontroller.convertstudent)
 module.exports = router;

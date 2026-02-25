@@ -8,4 +8,6 @@ router.get("/onebatch/:id", batchController.getBatchById);
 router.delete("/deletebatch/:id", batchController.deleteBatch);
 router.put("/updatebatch/:id", batchController.updateBatch);
 router.put("/activebatch/:id", batchController.activeBatch);
+router.get("/bycourse/:id", batchController.getBatchByCourseId);
+
 module.exports = router;

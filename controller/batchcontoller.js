@@ -30,6 +30,22 @@ exports.getBatchById = async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 };
+exports.getBatchByCourseId = async (req, res) => {
+  try {
+    const { id } = req.params; // course id
+
+    const batches = await batchmodel
+      .find({ course: id })
+      .populate("course")
+      .populate("tutor");
+
+    return res.status(200).json(batches);
+
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+};
+
 exports.deleteBatch = async (req, res) => {
     try {
         const { id } = req.params;
